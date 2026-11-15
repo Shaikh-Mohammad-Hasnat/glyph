@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph</title>
+<style>
+:root{
+  --bg:#F6F7F9;--side:#EDEFF3;--side-bd:#E0E3E9;--surface:#FFFFFF;--surface2:#FAFBFC;--border:#E2E5EA;--line:#ECEEF2;
+  --field:#DCE0E6;--text:#15171C;--text2:#3A3F48;--muted:#596070;--faint:#8D94A1;
+  --accent:#2563EB;--accent-ink:#1D4ED8;--accent-soft:#EEF3FF;--accent-soft-bd:#B7CBF7;--on-accent:#FFFFFF;
+  --chip:#F1F3F6;--chip-on:#15171C;--chip-on-fg:#FFFFFF;--track-off:#B9BFC9;
+  --ok:#1F9D55;--ok-soft:#E9F6EE;--ok-ink:#14532D;--warn:#D98A00;--warn-soft:#FFF5E1;--warn-ink:#6B3F00;
+  --bad:#C2271D;--bad-soft:#FDECEA;--bad-ink:#B42318;--bad-bd:#F1C3BD;
+  --pad-fill:#F3F5F8;--pad-stroke:#CBD1DA;--pad-grid:#E1E5EB;--mark:#2563EB;--on-mark:#FFFFFF;--chev:#8D94A1;
+  --count-bg:#1B1E24;--count-fg:#FFFFFF;--stage:#F3F5F8;--stage-bd:#D5DAE2;--stage-grid:#DDE2E9;
+  --sh-rest:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 10px 28px rgba(16,24,40,.09);--sh-modal:0 24px 64px rgba(10,14,24,.28),0 2px 6px rgba(10,14,24,.08);
+  --scrim:rgba(17,20,28,.42);color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181D;--side:#1C1F25;--side-bd:#2B2F37;--surface:#23262D;--surface2:#1F2228;--border:#343842;--line:#2B2F37;
+  --field:#3A3F48;--text:#ECEEF2;--text2:#C9CED6;--muted:#A3A9B5;--faint:#7D8492;
+  --accent:#7FA6F8;--accent-ink:#A9C3FB;--accent-soft:#263452;--accent-soft-bd:#3B5384;--on-accent:#0E1320;
+  --chip:#2A2E36;--chip-on:#ECEEF2;--chip-on-fg:#16181D;--track-off:#4A505B;
+  --ok:#5BCB86;--ok-soft:#1D3326;--ok-ink:#BCE7CB;--warn:#E3A43A;--warn-soft:#3A2F1B;--warn-ink:#F3D9A6;
+  --bad:#F08A7E;--bad-soft:#3A2220;--bad-ink:#F6C8C2;--bad-bd:#6B3530;
+  --pad-fill:#2A2E36;--pad-stroke:#4A505B;--pad-grid:#3A3F48;--mark:#7FA6F8;--on-mark:#0E1320;--chev:#7D8492;
+  --count-bg:#ECEEF2;--count-fg:#16181D;--stage:#2A2E36;--stage-bd:#3D424C;--stage-grid:#363B44;
+  --sh-rest:none;--sh-hover:0 10px 28px rgba(0,0,0,.35);--sh-modal:0 24px 64px rgba(0,0,0,.55);--scrim:rgba(0,0,0,.55);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#16181D;--side:#1C1F25;--side-bd:#2B2F37;--surface:#23262D;--surface2:#1F2228;--border:#343842;--line:#2B2F37;
+  --field:#3A3F48;--text:#ECEEF2;--text2:#C9CED6;--muted:#A3A9B5;--faint:#7D8492;
+  --accent:#7FA6F8;--accent-ink:#A9C3FB;--accent-soft:#263452;--accent-soft-bd:#3B5384;--on-accent:#0E1320;
+  --chip:#2A2E36;--chip-on:#ECEEF2;--chip-on-fg:#16181D;--track-off:#4A505B;
+  --ok:#5BCB86;--ok-soft:#1D3326;--ok-ink:#BCE7CB;--warn:#E3A43A;--warn-soft:#3A2F1B;--warn-ink:#F3D9A6;
+  --bad:#F08A7E;--bad-soft:#3A2220;--bad-ink:#F6C8C2;--bad-bd:#6B3530;
+  --pad-fill:#2A2E36;--pad-stroke:#4A505B;--pad-grid:#3A3F48;--mark:#7FA6F8;--on-mark:#0E1320;--chev:#7D8492;
+  --count-bg:#ECEEF2;--count-fg:#16181D;--stage:#2A2E36;--stage-bd:#3D424C;--stage-grid:#363B44;
+  --sh-rest:none;--sh-hover:0 10px 28px rgba(0,0,0,.35);--sh-modal:0 24px 64px rgba(0,0,0,.55);--scrim:rgba(0,0,0,.55);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/20px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+h1{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.015em}
+h2{font-size:16px;line-height:22px;font-weight:600}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}.sm{font-size:13px;line-height:18px}.xs{font-size:12px;line-height:17px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.app{display:flex;height:100vh}
+nav.side{flex:0 0 232px;background:var(--side);border-right:1px solid var(--side-bd);padding:18px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.nv{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--text);font-size:14px;font-weight:500;cursor:pointer;text-align:left;transition:background .15s}
+.nv:hover{background:rgba(127,134,150,.12)}
+.nv.on{background:var(--surface);color:var(--accent-ink);font-weight:600;box-shadow:var(--sh-rest)}
+.nv svg{flex:none}
+.status{margin-top:auto;display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--sh-rest);cursor:pointer;text-align:left;color:var(--text)}
+.status b{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.dot.off{background:#8A909C;box-shadow:0 0 0 3px var(--chip)}.dot.bad{background:#D23A2E;box-shadow:0 0 0 3px var(--bad-soft)}
+main{flex:1;min-width:0;overflow:auto;padding:32px 36px 48px}
+.page{display:none;flex-direction:column;gap:24px;max-width:1000px}.page.on{display:flex}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){nav.side{flex-basis:64px;padding:18px 8px}.nv span,.brand span,.status{display:none}.nv{justify-content:center;padding:0}.brand{justify-content:center;padding:4px 0 22px}main{padding:24px 20px 40px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--field);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.soft{background:var(--chip);border-color:transparent;height:30px;padding:0 12px;border-radius:8px;font-size:13px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.link{background:transparent;border:0;color:var(--accent-ink);padding:0 6px;height:32px;font-size:13px}
+.btn.danger{color:var(--bad-ink);border-color:var(--bad-bd)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn:disabled{background:var(--chip);border-color:var(--chip);color:var(--faint);cursor:default;filter:none;box-shadow:none}
+.icon-btn{width:30px;height:30px;border-radius:8px;border:0;background:var(--chip);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.field{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--field);background:var(--surface);color:var(--text);font-size:14px;outline:none;width:100%}
+.field:focus{border-color:var(--accent)}
+textarea.field{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
+.search{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;background:var(--surface);border:1px solid var(--field);border-radius:10px}
+.search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:14px}
+.switch{flex:none;width:44px;height:32px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.switch span{position:relative;display:block;width:40px;height:22px;border-radius:11px;background:var(--track-off);transition:background .15s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.switch[aria-checked="true"] span{background:var(--accent)}.switch[aria-checked="true"] span::after{left:21px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{height:32px;padding:0 14px;border-radius:16px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--field)}
+.fchip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+kbd{display:inline-block;min-width:44px;height:36px;padding:0 10px;border-radius:8px;background:var(--surface);border:1px solid var(--pad-stroke);box-shadow:0 2px 0 var(--pad-stroke);font:600 14px/34px "Segoe UI",sans-serif;color:var(--text);text-align:center}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--sh-rest);transition:transform .16s,box-shadow .16s,opacity .16s}
+.lift:hover{transform:translateY(-2px);box-shadow:var(--sh-hover)}
+.card.off,.mini.off{opacity:.55}
+.card h3{margin:0;font-size:15px;line-height:20px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.does{font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 5px;border-radius:12px;background:var(--chip);color:var(--text2);font-size:12px;font-weight:500;max-width:150px;white-space:nowrap;overflow:hidden}
+.scope.app{background:var(--accent-soft);color:var(--accent-ink)}
+.tile{flex:none;display:inline-block;border-radius:4px;color:#fff;font-weight:700;text-align:center}
+.menu{position:absolute;right:12px;top:calc(100% - 8px);z-index:5;width:216px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 40px rgba(16,24,40,.16);display:flex;flex-direction:column}
+.menu button{text-align:left;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-size:13px;color:var(--text);cursor:pointer}
+.menu button:hover{background:var(--chip)}.menu .del{color:var(--bad-ink)}
+.mini{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:transform .16s,box-shadow .16s}
+.mini h3{margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{display:flex;align-items:center;gap:32px;padding:32px 36px;background:var(--surface);border:1px dashed var(--pad-stroke);border-radius:16px;flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.banner{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.banner.ok{background:var(--ok-soft);color:var(--ok-ink)}.banner.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.banner.info{background:var(--chip);color:var(--text2)}.banner.bad{background:var(--bad-soft);color:var(--bad-ink)}
+.banner svg{flex:none;margin-top:1px}
+
+.steps{display:inline-flex;align-items:center;padding:8px}
+.step{position:relative;flex:none}.step svg{display:block}
+.pf{fill:var(--pad-fill);stroke:var(--pad-stroke)}.pg{stroke:var(--pad-grid)}.pm{stroke:var(--mark)}.pmf{fill:var(--mark)}
+.badge{position:absolute;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-size:10px;font-weight:700;line-height:13px;text-align:center;border:2px solid var(--surface)}
+.badge.f{top:-6px;right:-6px;background:var(--mark);color:var(--on-mark)}.badge.n{bottom:-6px;right:-6px;background:var(--count-bg);color:var(--count-fg);padding:0 5px}
+
+.scrim{position:fixed;inset:0;background:var(--scrim);display:none;align-items:flex-start;justify-content:center;padding:28px 24px;z-index:20;overflow:auto}
+.scrim.on{display:flex}
+.dialog{width:760px;max-width:100%;background:var(--surface);border-radius:18px;box-shadow:var(--sh-modal);display:flex;flex-direction:column;overflow:hidden}
+.dialog.wide{width:940px}
+.dlg-head{padding:20px 24px 0;display:flex;flex-direction:column;gap:14px}
+.dlg-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted)}
+.prog{display:grid;gap:6px}.prog i{height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--accent)}
+.dlg-title{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.dlg-foot{margin-top:18px;padding:14px 24px;border-top:1px solid var(--line);background:var(--surface2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage{position:relative;border-radius:20px;background:var(--stage);border:1px solid var(--stage-bd);box-shadow:inset 0 -8px 24px rgba(16,24,40,.04);overflow:hidden;cursor:crosshair}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:12px;color:var(--text2)}
+.livechip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:500}
+.tries{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tries li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--chip)}
+.seg button{height:30px;padding:0 11px;border-radius:8px;border:0;font-size:13px;font-weight:500;cursor:pointer;background:transparent;color:var(--text2)}
+.seg button[aria-selected="true"],.seg button[aria-checked="true"]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.tabpanel{height:318px;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.row{width:100%;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:9px;border:1px solid transparent;background:transparent;font-size:14px;color:var(--text);cursor:pointer;text-align:left}
+.row:hover{background:var(--chip)}.row.on{background:var(--accent-soft);border-color:var(--accent-soft-bd)}
+.pchip{height:32px;padding:0 12px;border-radius:8px;font-size:13px;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--field)}
+.pchip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.scopeopt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer}
+.scopeopt.on{background:var(--accent-soft);border-color:var(--accent-soft-bd)}
+.sk{height:36px;border-radius:8px;background:var(--chip);animation:shimmer 1.2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-origin:40px 40px;animation:spin 3.2s linear infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}.pop{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes orbit{to{transform:rotate(360deg)}}.orbit{transform-origin:232px 150px;animation:orbit 2.4s linear infinite}
+
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.method{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);text-align:left;cursor:pointer;color:var(--text);transition:transform .16s,box-shadow .16s}
+.method:hover{transform:translateY(-2px);box-shadow:var(--sh-hover)}
+.method[aria-checked="true"]{background:var(--accent-soft);border:1.5px solid var(--accent)}
+.method.err{border-color:var(--bad-bd)}
+.box{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--track-off);background:var(--surface);display:flex;align-items:center;justify-content:center}
+.method[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
+.rec{height:18px;padding:0 7px;border-radius:9px;background:var(--ok-soft);color:var(--ok-ink);font-size:11px;font-weight:600;line-height:18px}
+.srow{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.srow:last-child{border-bottom:0}
+.srow .t{font-size:14px;font-weight:500}.srow .d{font-size:12px;color:var(--muted)}
+.slider{flex:none;width:300px;max-width:100%;display:flex;align-items:center;gap:10px}
+.slider input{flex:1;min-width:60px;accent-color:var(--accent)}
+.val{min-width:48px;height:26px;padding:0 8px;border-radius:7px;background:var(--chip);font-size:12px;font-weight:600;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
+
+.setup{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+.setup.on{display:flex}
+.setup main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 40px;overflow:auto}
+.setup .inner{width:680px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.radiocard{display:flex;flex-direction:column;gap:4px;padding:14px;min-height:92px;border-radius:14px;border:1px solid var(--border);background:var(--surface);text-align:left;cursor:pointer;color:var(--text)}
+.radiocard[aria-checked="true"]{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.rdot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--track-off);background:var(--surface);flex:none}
+.radiocard[aria-checked="true"] .rdot{border:5px solid var(--accent)}
+.numli{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:14px;text-align:left}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;line-height:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563EB"/><circle cx="10" cy="10.5" r="2.6" fill="#fff"/><path d="M8.5 21.5C11 15 15 14 17 17.5C19 21 22 21.5 24 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span>Glyph</span></div>
+    <button class="nv on" data-p="gestures" title="Gestures"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M8 14c1.5-3.5 3.5-4 5-2s3 1.5 3.5-1"/></svg><span>Gestures</span></button>
+    <button class="nv" data-p="try" title="Try it"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" opacity=".55"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg><span>Try it</span></button>
+    <button class="nv" data-p="settings" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span>Settings</span></button>
+    <button class="nv" data-p="about" title="About"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg><span>About</span></button>
+    <button class="status" id="status" onclick="go('settings')"><b><span class="dot" id="sdot"></span><span id="stitle">Ready</span></b><span class="xs muted" id="ssub"></span></button>
+  </nav>
+
+  <main id="main">
+    <section class="page on" id="p-gestures">
+      <div class="head">
+        <div><h1>Your gestures</h1><p class="hint"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><circle cx="4" cy="7" r="3" fill="var(--mark)" opacity=".35"/><circle cx="11" cy="5" r="3" fill="var(--mark)" opacity=".6"/><circle cx="18" cy="7" r="3" fill="var(--mark)"/></svg><span id="ghint"></span></p></div>
+        <button class="btn primary" onclick="openWizard()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New gesture</button>
+      </div>
+      <div id="unsup"></div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <label class="search" style="width:280px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="sr">Search gestures</span><input type="search" id="gq" placeholder="Search by name or action"></label>
+        <div class="chips" role="group" aria-label="Filter" id="filters"></div>
+      </div>
+      <div id="glist" style="display:flex;flex-direction:column;gap:24px"></div>
+    </section>
+
+    <section class="page" id="p-try">
+      <div class="head"><div><h1>Try it</h1><p class="hint">Practise here. Nothing runs, so you can try as much as you like.</p></div></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+        <section aria-label="Practice area" class="panel" style="flex:999 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <span role="status" class="pill" id="tpill" style="height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:600"></span>
+            <span class="xs muted">Esc cancels</span>
+          </div>
+          <div class="stage" id="tstage" style="width:100%;aspect-ratio:1.55" oncontextmenu="return false"><canvas id="tcanvas"></canvas>
+            <p id="tidle" style="position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;line-height:1.5;color:var(--muted);pointer-events:none"></p></div>
+          <div id="tchips" style="display:flex;align-items:center;gap:8px;min-height:28px;flex-wrap:wrap"></div>
+          <div id="tresult"></div>
+        </section>
+        <aside aria-labelledby="cheat" class="panel" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px">
+          <h2 id="cheat" style="font-size:14px">Your gestures</h2><div id="tcheat"></div>
+        </aside>
+      </div>
+      <section aria-labelledby="recent" style="display:flex;flex-direction:column;gap:8px">
+        <h2 id="recent" style="font-size:14px">Recent</h2>
+        <div class="panel" style="overflow:hidden" id="thist"></div>
+      </section>
+    </section>
+
+    <section class="page" id="p-settings" style="max-width:900px;gap:28px">
+      <h1>Settings</h1>
+      <section aria-labelledby="start-h" style="display:flex;flex-direction:column;gap:12px">
+        <div><h2 id="start-h">How do you start a gesture?</h2><p class="sm muted" style="margin-top:4px">Pick one or more. At least one has to stay on.</p></div>
+        <div class="methods" id="methods"></div>
+        <div id="winsteps"></div>
+      </section>
+      <section aria-labelledby="beh-h" style="display:flex;flex-direction:column;gap:12px">
+        <h2 id="beh-h">How Glyph behaves</h2>
+        <div class="panel" style="overflow:hidden" id="srows"></div>
+      </section>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" onclick="showSetup()">Run the setup again</button>
+        <button class="btn" onclick="exportG()">Export gestures</button>
+        <button class="btn" onclick="importG()">Import gestures</button>
+        <span id="iomsg" class="sm muted"></span>
+        <span style="flex:1"></span>
+        <button class="btn danger" onclick="$('#confirm').hidden=false">Reset to defaults</button>
+      </div>
+      <div role="alertdialog" aria-labelledby="rs-h" id="confirm" hidden class="panel" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-color:var(--bad-bd);box-shadow:var(--sh-hover);flex-wrap:wrap">
+        <div style="flex:1;min-width:220px"><strong id="rs-h">Reset all settings?</strong><div class="sm muted">Your own gestures stay. Only these settings go back to how they started.</div></div>
+        <button class="btn sm" onclick="$('#confirm').hidden=true">Keep settings</button>
+        <button class="btn sm primary" style="background:var(--bad);border-color:var(--bad);color:#fff" onclick="resetSettings()">Reset</button>
+      </div>
+    </section>
+
+    <section class="page" id="p-about" style="max-width:860px;gap:20px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <svg width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563EB"/><circle cx="10" cy="10.5" r="2.6" fill="#fff"/><path d="M8.5 21.5C11 15 15 14 17 17.5C19 21 22 21.5 24 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <div><h1>Glyph</h1><p class="muted" style="margin-top:2px">Version 0.5.1 · Your touchpad, as a shortcut pad.</p></div>
+      </div>
+      <section aria-labelledby="priv" class="panel" style="display:flex;gap:16px;padding:20px;border-radius:16px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/></svg>
+        <div style="display:flex;flex-direction:column;gap:6px"><h2 id="priv">Your privacy</h2><p style="line-height:1.6;color:var(--text2)">Glyph only reads the shape your finger draws on the touchpad, and your mouse while it is reading. It never reads your keyboard, takes screenshots or sends anything online. Your gestures stay on this PC.</p></div>
+      </section>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <section class="panel" style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px"><h2 style="font-size:15px">Why your antivirus may ask about Glyph</h2><p class="sm" style="line-height:1.6;color:var(--text2)">To catch gestures before other apps see them, Glyph listens to the touchpad and can press keys for you. Some antivirus apps flag anything that does this. It's safe to allow Glyph.</p></section>
+        <section class="panel" style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px"><h2 style="font-size:15px">Which laptops work</h2><p class="sm" style="line-height:1.6;color:var(--text2)">Most laptops from the last few years have a "Precision Touchpad", which Glyph needs. To check, open Settings › Bluetooth &amp; devices › Touchpad. No touchpad? Use Ctrl+Alt+G and your mouse.</p></section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+<div class="setup" id="setup"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let api = null, D = null, page = 'gestures', poll = null;
+const UI = {filter:'all', q:'', menu:null};
+
+/* ---------- helpers ---------- */
+const PALETTE = ['#3B7DDD','#1E8A4C','#C98A12','#B4467E','#6D4FC2','#2B5DB8','#1E7B45','#596070','#0F766E','#C2410C'];
+function tileColor(name){ let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; }
+function tile(name, size=15){ const n = String(name||'?').replace(/\.exe$/i,''); return `<span class="tile" style="width:${size}px;height:${size}px;line-height:${size}px;font-size:${Math.round(size*.55)}px;background:${tileColor(n)};border-radius:${size>18?6:4}px">${esc(n[0]?n[0].toUpperCase():'?')}</span>`; }
+const ALLTILE = (size=15) => `<span class="tile" style="width:${size}px;height:${size}px;line-height:${size}px;font-size:${Math.round(size*.6)}px;background:var(--faint);border-radius:${size>18?6:4}px">∗</span>`;
+function prettyApp(exe){ return String(exe||'').replace(/\.exe$/i,'').replace(/^./, c=>c.toUpperCase()); }
+function switchBtn(on, label, onclick){ return `<button class="switch" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" onclick="${onclick}"><span></span></button>`; }
+const ICON_OK = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--ok)"/><path d="M5.3 9.2l2.4 2.4 4.8-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_WARN = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.8l7.6 13.4H1.4z" fill="var(--warn)" stroke="var(--warn)" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 7v3.6M9 12.8v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ICON_INFO = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="var(--accent)"/><path d="M10 9v5M10 6v.1" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round"/></svg>';
+const CHEV = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5L3.5 8.5" fill="none" stroke="var(--chev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CLOSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ---------- step pictograms: mini touchpad 155x100 ---------- */
+const MOVE = {
+  swipe_left:'M112 50H43M60 33L43 50L60 67', swipe_right:'M43 50H112M95 33L112 50L95 67',
+  swipe_up:'M77.5 80V21M60.5 38L77.5 21L94.5 38', swipe_down:'M77.5 20V79M60.5 62L77.5 79L94.5 62',
+  circle_cw:'M77.5 20A30 30 0 1 1 47.5 50M36 60L47.5 47L59 60', circle_ccw:'M77.5 20A30 30 0 1 0 107.5 50M96 60L107.5 47L119 60'};
+function stepSvg(s, w, h){
+  const pad = '<rect x="2.5" y="2.5" width="150" height="95" rx="16" class="pf" stroke-width="3.5"/>';
+  let body = '';
+  if (s.type === 'tap'){
+    const cx = clamp((s.x ?? .5)*155, 24, 131), cy = clamp((s.y ?? .5)*100, 24, 76), multi = (s.count||1) > 1;
+    body = '<path d="M54 2.5V97.5M101 2.5V97.5M2.5 34H152.5M2.5 66H152.5" class="pg" stroke-width="2" stroke-dasharray="3 6"/>'
+      + (multi ? `<circle cx="${cx}" cy="${cy}" r="18" fill="none" class="pm" stroke-width="4" opacity=".5"/>` : '')
+      + `<circle cx="${cx}" cy="${cy}" r="9" class="pmf"/>`;
+  } else if (s.type === 'move'){
+    body = `<path d="${MOVE[s.shape]||MOVE.swipe_left}" fill="none" class="pm" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else {
+    const pv = (s.preview && s.preview.length > 1) ? s.preview : [[.3,.3],[.75,.55],[1.2,.3]];
+    const xs = pv.map(p=>p[0]), ys = pv.map(p=>p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const sc = Math.min(105/Math.max(x1-x0,.01), 58/Math.max(y1-y0,.01));
+    const ox = 77.5-(x0+x1)/2*sc, oy = 50-(y0+y1)/2*sc, step = Math.max(1, Math.floor(pv.length/60));
+    const pts = pv.filter((_,i)=>i%step===0 || i===pv.length-1).map(p=>[p[0]*sc+ox, p[1]*sc+oy]);
+    const e = pts[pts.length-1];
+    body = `<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" class="pm" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="7" class="pmf"/>`;
+  }
+  const f = s.fingers || 1, n = s.count || 1;
+  return `<div class="step" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}" viewBox="0 0 155 100" aria-hidden="true">${pad}${body}</svg>`
+    + (f > 1 ? `<span class="badge f">${f}</span>` : '') + (s.type === 'tap' && n > 1 ? `<span class="badge n" style="${(s.x ?? .5) > .6 && (s.y ?? .5) > .55 ? 'right:auto;left:-6px' : ''}">×${n}</span>` : '') + '</div>';
+}
+function stepsHtml(steps, size=56, label='', style=''){
+  const w = size, h = Math.round(size/1.55), gap = size > 80 ? 10 : 6;
+  return `<div class="steps" role="img" aria-label="${esc(label)}" style="gap:${gap}px;${style}">`
+    + (steps||[]).map((s,i)=>(i ? CHEV : '') + stepSvg(s, w, h)).join('') + '</div>';
+}
+
+/* ---------- data ---------- */
+async function refresh(){
+  D = await api.get_all();
+  applyTheme();
+  renderStatus();
+  if (page === 'gestures') renderGestures();
+  if (page === 'settings') renderSettings();
+  if (page === 'try') renderCheat();
+}
+function applyTheme(){
+  const t = D.cfg.theme || 'system';
+  if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+}
+const TRIG = {
+  three_hold:{t:'Three-finger hold', s:'Rest three fingers for a moment, then lift. No Windows setting needed.', rec:true, hint:'Rest three fingers for a moment, lift, then do your gesture.', dots:[[52,50],[77,42],[102,50]], hold:[77,48,40]},
+  three_tap:{t:'Three-finger tap', s:'Tap with three fingers. Needs one Windows setting.', hint:'Tap with three fingers, then do your gesture.', dots:[[52,50],[77,42],[102,50]]},
+  four_tap:{t:'Four-finger tap', s:'Tap with four fingers. Needs one Windows setting.', hint:'Tap with four fingers, then do your gesture.', dots:[[40,54],[64,44],[90,44],[114,54]]},
+  corner_hold:{t:'Hold in a corner', s:'Hold one finger in any corner until the screen dims.', hint:'Hold one finger in a corner, then do your gesture.', dots:[[22,22]], hold:[22,22,18]},
+  two_tap:{t:'Two-finger tap', s:'Tap with two fingers. Replaces right-click on the touchpad.', hint:'Tap with two fingers, then do your gesture.', dots:[[64,50],[92,50]]},
+  hotkey:{t:'Keyboard shortcut', s:'Press Ctrl+Alt+G, then use the touchpad or mouse.', hint:'Press Ctrl+Alt+G, then do your gesture.', dots:[]},
+};
+const trigs = () => { const on = D.cfg.triggers && D.cfg.triggers.length ? D.cfg.triggers : ['three_tap']; return Object.keys(TRIG).filter(k => on.includes(k)); };
+const mainHint = () => (TRIG[trigs()[0]] || TRIG.three_tap).hint;
+function renderStatus(){
+  const dot = $('#sdot'), t = $('#stitle'), s = $('#ssub');
+  if (D.paused){ dot.className='dot off'; t.textContent='Paused'; s.textContent='Gestures are off. Click to turn them back on.'; }
+  else if (!D.supported){ dot.className='dot bad'; t.textContent='Touchpad not supported'; s.textContent='Using Ctrl+Alt+G and the mouse instead.'; }
+  else { dot.className='dot'; t.textContent='Ready'; s.textContent = trigs().map(k => TRIG[k] ? TRIG[k].t : k).join(' · '); }
+  $('#ghint').textContent = mainHint();
+  $('#unsup').innerHTML = D.supported ? '' : `<div class="banner bad">${ICON_WARN}<span><strong>No supported touchpad found.</strong> You can still use Glyph with a mouse: press Ctrl+Alt+G, then click and drag on the dimmed screen.</span></div>`;
+}
+
+/* ---------- Gestures page ---------- */
+const FILTERS = [['all','All'],['mine','Made by you'],['ready','Ready-made'],['app','App-specific'],['off','Off']];
+$('#gq').oninput = e => { UI.q = e.target.value; renderGestures(); };
+const isMine = g => g.kind === 'custom' || !!g.app;
+function renderGestures(){
+  $('#filters').innerHTML = FILTERS.map(([id,l]) => `<button class="fchip" aria-pressed="${UI.filter===id}" onclick="UI.filter='${id}';renderGestures()">${l}</button>`).join('');
+  const q = UI.q.toLowerCase(), f = UI.filter;
+  const match = g => !q || (g.name+' '+g.does+' '+g.how).toLowerCase().includes(q);
+  let mine = D.gestures.filter(isMine), ready = D.gestures.filter(g => !isMine(g));
+  const total = mine.length;
+  mine = mine.filter(match); ready = ready.filter(match);
+  if (f === 'app'){ mine = mine.filter(g => g.app); ready = []; }
+  if (f === 'off'){ mine = mine.filter(g => !g.enabled); ready = ready.filter(g => !g.enabled); }
+  if (f === 'mine') ready = [];
+  if (f === 'ready') mine = [];
+  let html = '';
+  if ((f === 'all' || f === 'mine' || mine.length) && !(q && !mine.length)){
+    html += `<section aria-labelledby="mine-h" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><h2 id="mine-h">Made by you</h2><span class="sm muted">${total ? mine.length + (mine.length===1?' gesture':' gestures') : ''}</span></div>`;
+    if (!total && !q){
+      html += `<div class="empty"><svg width="168" height="108" viewBox="0 0 168 108" aria-hidden="true"><rect x="4" y="4" width="160" height="100" rx="18" class="pf" stroke-width="2"/><circle cx="136" cy="54" r="14" fill="none" class="pm" stroke-width="2.5" opacity=".4"/><circle cx="136" cy="54" r="6" class="pmf"/><path d="M118 54H52M64 42L52 54L64 66" fill="none" class="pm" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/><path d="M40 30c-12 4-16 22-4 30" fill="none" stroke="var(--faint)" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><h3 style="margin:0;font-size:18px;font-weight:600">Make your own shortcuts</h3><p class="muted" style="max-width:420px;line-height:1.55">Tap the right edge twice to open File Explorer. Draw a C to open Chrome. Swipe up with two fingers to turn the volume up.</p><button class="btn primary" style="margin-top:4px" onclick="openWizard()">Make your first gesture</button></div></div>`;
+    } else if (mine.length){
+      html += `<div class="grid3">${mine.map(cardHtml).join('')}</div>`;
+    }
+    html += '</section>';
+  }
+  if ((f === 'all' || f === 'ready' || f === 'off') && ready.length){
+    html += `<section aria-labelledby="ready-h" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 id="ready-h">Ready-made moves</h2><span class="sm muted">One move, nothing to set up. You can change or switch these off.</span></div>
+      <div class="grid3" style="gap:12px">${ready.map(miniHtml).join('')}</div></section>`;
+  }
+  if (q && !mine.length && !ready.length) html = '<p class="panel muted" style="padding:32px;text-align:center">No gestures match that. Try a different word.</p>';
+  else if (!html) html = '<p class="panel muted" style="padding:32px;text-align:center">Nothing here.</p>';
+  $('#glist').innerHTML = html;
+}
+function cardHtml(g){
+  const scope = g.app ? `<span class="scope app" title="${esc(g.app)}">${tile(g.app)}Only in ${esc(prettyApp(g.app))}</span>` : `<span class="scope">${ALLTILE()}All apps</span>`;
+  return `<article class="card lift ${g.enabled?'':'off'}">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:52px">${stepsHtml(g.steps, 54, g.how, 'margin:-8px')}${switchBtn(g.enabled, (g.enabled?'Turn off ':'Turn on ')+g.name, `toggleG('${g.id}',${!g.enabled})`)}</div>
+    <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><h3>${esc(g.name)}</h3><p class="does">${esc(g.does)}</p><p class="xs muted">${esc(g.how)}</p></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:auto">${scope}<span style="flex:1"></span>
+      <button class="btn soft" onclick="openEdit('${g.id}')">Change</button>
+      <button class="icon-btn" aria-label="More options for ${esc(g.name)}" aria-expanded="${UI.menu===g.id}" onclick="event.stopPropagation();UI.menu=UI.menu==='${g.id}'?null:'${g.id}';renderGestures()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg></button></div>
+    ${UI.menu===g.id ? `<div class="menu" role="menu" onclick="event.stopPropagation()"><button role="menuitem" onclick="dupG('${g.id}')">Duplicate</button>${g.app?'':`<button role="menuitem" onclick="copyForApp('${g.id}')">Different job in one app…</button>`}<button role="menuitem" class="del" onclick="delG('${g.id}')">Delete</button></div>` : ''}
+  </article>`;
+}
+function miniHtml(g){
+  return `<article class="mini lift ${g.enabled?'':'off'}" onclick="openEdit('${g.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openEdit('${g.id}')">
+    ${stepsHtml(g.steps, 50, g.how)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><h3>${esc(g.name)}</h3><p class="xs muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.does)}</p></div>
+    <span onclick="event.stopPropagation()">${switchBtn(g.enabled, (g.enabled?'Turn off ':'Turn on ')+g.name, `toggleG('${g.id}',${!g.enabled})`)}</span></article>`;
+}
+document.addEventListener('click', () => { if (UI.menu){ UI.menu = null; renderGestures(); } });
+async function toggleG(id, on){ await api.update_gesture(id, {enabled:on}); refresh(); }
+async function dupG(id){ UI.menu = null; await api.duplicate_gesture(id); refresh(); }
+async function delG(id){ UI.menu = null; await api.delete_gesture(id); closeModal(); refresh(); }
+async function copyForApp(id){
+  UI.menu = null;
+  const wins = await api.window_apps();
+  const app = (wins.find(w => !/^(python|pythonw|glyph)\.exe$/i.test(w.exe)) || wins[0] || {}).exe || '';
+  const nid = await api.copy_for_app(id, app);
+  await refresh(); openEdit(nid, 'Pick the app under "Where should it work?", then choose what the gesture does there.');
+}
+
+/* ---------- modal ---------- */
+function openModal(html, wide){ const d = $('#dialog'); d.className = 'dialog' + (wide ? ' wide' : ''); d.innerHTML = html; $('#scrim').classList.add('on'); }
+function closeModal(){
+  const was = $('#scrim').classList.contains('on');
+  $('#scrim').classList.remove('on'); stopPoll();
+  if (W){ api.record_cancel(); W = null; }
+  A = null;
+  if (was && page === 'try') startTry();
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (A && A.capturing) return;
+  if ($('#scrim').classList.contains('on')) closeModal();
+  else if (page === 'try') api.escape();
+});
+
+/* ---------- wizard step 1: record ---------- */
+let W = null;
+async function openWizard(gid){
+  W = {mode: gid ? 'rerecord' : 'new', gid, count:0, check:null, samples:[]};
+  if (page === 'try'){ stopPoll(); api.set_practice(false); }
+  await api.record_start();
+  renderStep1();
+}
+function renderStep1(){
+  const re = W.mode === 'rerecord';
+  openModal(`<div class="dlg-head">
+      <div class="dlg-top"><span>${re ? 'Re-record gesture' : 'New gesture · Step 1 of 2'}</span><button class="icon-btn" style="background:transparent" aria-label="Close" onclick="closeModal()">${CLOSE}</button></div>
+      ${re ? '' : '<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" style="grid-template-columns:1fr 1fr"><i class="on"></i><i></i></div>'}
+      <div><h2 class="dlg-title">Do your gesture 3 times</h2><p class="muted" style="margin-top:6px;line-height:1.5">Mix taps, swipes and shapes with one or two fingers. Where you tap counts. Pause a second after each try. You don't need your start signal here.</p></div>
+    </div>
+    <div style="padding:18px 24px 0;display:flex;gap:20px;flex-wrap:wrap">
+      <div style="flex:none;display:flex;flex-direction:column;gap:10px;width:450px;max-width:100%">
+        <div class="stage" id="wstage" style="width:100%;aspect-ratio:1.55" oncontextmenu="return false"><canvas id="wcanvas"></canvas>
+          <span class="pill" style="position:absolute;left:14px;bottom:12px"><span style="width:6px;height:6px;border-radius:50%;background:#D23A2E"></span><span id="wrec">Recording try 1</span></span>
+          <span class="xs muted" style="position:absolute;right:14px;bottom:12px">Mouse works too: left = 1 finger, right = 2</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div id="wlive" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px"></div>
+          <div role="img" id="wdots" style="display:flex;align-items:center;gap:6px"></div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-size:13px;font-weight:600;color:var(--text2)">Your tries</h3>
+        <ol class="tries" id="wtries"></ol>
+        <button class="btn sm" style="align-self:flex-start" onclick="undoTry()"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6a3.5 3.5 0 010 7H7"/><path d="M6.5 3.5L4 6l2.5 2.5"/></svg>Redo last try</button>
+      </div>
+    </div>
+    <div style="padding:16px 24px 0"><div role="status" id="wfb"></div></div>
+    <div class="dlg-foot" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="wnext" disabled onclick="${re ? 'saveRerecord()' : 'toStep2()'}">${re ? 'Save new recording' : 'Next'}<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`);
+  bindStageMouse($('#wstage'), (batch, a) => api.record_mouse(batch, a));
+  updateStep1({live:[]});
+  drawStage($('#wcanvas'), [], [], false);
+  startPoll(async () => {
+    const r = await api.record_poll();
+    if (!W || !$('#wcanvas')) return;
+    if (!DRAG) drawStage($('#wcanvas'), r.path, r.live_steps, r.touching);
+    if (r.count !== W.count){ W.count = r.count; W.samples = r.samples; W.check = await api.record_check(); }
+    updateStep1(r);
+  });
+}
+function updateStep1(r){
+  const c = W.count;
+  $('#wrec').textContent = 'Recording try ' + (c + 1);
+  $('#wlive').innerHTML = (r.live||[]).map((s,i) => (i ? CHEV : '') + `<span class="livechip">${esc(s)}</span>`).join('');
+  $('#wdots').innerHTML = [0,1,2].map(i => `<span style="width:10px;height:10px;border-radius:50%;box-sizing:border-box;background:${i<c?'var(--accent)':'var(--surface)'};border:2px solid ${i<c?'var(--accent)':'var(--pad-stroke)'}"></span>`).join('') + (c > 3 ? `<span class="xs" style="font-weight:600;color:var(--accent-ink)">+${c-3}</span>` : '');
+  $('#wdots').setAttribute('aria-label', c + ' of 3 tries done');
+  $('#wtries').innerHTML = (W.samples||[]).length ? W.samples.map((s,i) => `<li><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span class="xs" style="font-weight:600;color:var(--muted)">Try ${i+1}</span><span class="sm">${esc(s)}</span></div><button class="icon-btn" style="background:transparent" aria-label="Remove try ${i+1}" onclick="removeTry(${i})">${CLOSE}</button></li>`).join('') : '<p class="sm muted">Nothing yet. Your first try shows up here.</p>';
+  const k = W.check;
+  let fb;
+  if (c < 2) fb = ['info', '', 'Keep going.', 'Do your gesture at least twice so Glyph can learn it.'];
+  else if (!k) fb = ['info', '', 'Checking…', ''];
+  else if (k.problem) fb = ['warn', ICON_WARN, k.problem, 'Do it once more the same way, or remove the odd one.'];
+  else if (k.clash) fb = ['warn', ICON_WARN, `This is the same as ${k.clash}.`, 'Add a tap or a different move so Glyph can tell them apart.'];
+  else if (k.consistency < .6) fb = ['warn', ICON_WARN, 'Your drawn shapes looked different.', 'Draw it the same size and direction each time.'];
+  else fb = ['ok', ICON_OK, 'Got it:', k.how + '.'];
+  $('#wfb').className = 'banner ' + fb[0];
+  $('#wfb').innerHTML = `${fb[1]}<span><strong style="font-weight:600">${esc(fb[2])}</strong> ${esc(fb[3])}</span>`;
+  $('#wnext').disabled = fb[0] !== 'ok';
+}
+async function undoTry(){ W.count = await api.record_undo(); await syncTries(); }
+async function removeTry(i){ W.count = await api.record_remove(i); await syncTries(); }
+async function syncTries(){ const r = await api.record_poll(); W.count = r.count; W.samples = r.samples; W.check = await api.record_check(); updateStep1(r); }
+async function saveRerecord(){
+  const gid = W.gid; stopPoll();
+  const ok = await api.record_update(gid);
+  W = null; await refresh();
+  if (ok) openEdit(gid, 'New recording saved.');
+}
+async function toStep2(){
+  stopPoll();
+  const how = W.check.how;
+  await api.record_cancel();    // stop listening; the tries are kept for saving
+  W.step = 2;
+  renderActionDialog({mode:'new', how, steps:W.check.steps, action:{type:'open'}, app:'', name:''});
+}
+
+/* ---------- live stage drawing ---------- */
+let DRAG = false;
+function drawStage(canvas, path, steps){
+  if (!canvas) return;
+  const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (!r.width) return;
+  canvas.width = r.width*dpr; canvas.height = r.height*dpr;
+  const g = canvas.getContext('2d'); g.scale(dpr, dpr);
+  const css = getComputedStyle(document.documentElement), mark = css.getPropertyValue('--mark').trim(), grid = css.getPropertyValue('--stage-grid').trim();
+  g.strokeStyle = grid; g.setLineDash([2,6]); g.lineWidth = 1; g.beginPath();
+  for (const fx of [1/3, 2/3]){ g.moveTo(r.width*fx, 0); g.lineTo(r.width*fx, r.height); g.moveTo(0, r.height*fx); g.lineTo(r.width, r.height*fx); }
+  g.stroke(); g.setLineDash([]);
+  for (const s of (steps||[])) if (s.type === 'tap'){
+    const x = s.x*r.width, y = s.y*r.height;
+    g.fillStyle = mark; g.globalAlpha = .35; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
+    g.globalAlpha = .5; g.strokeStyle = mark; g.lineWidth = 2;
+    for (let k = 1; k <= Math.min(3, s.count||1); k++){ g.beginPath(); g.arc(x, y, 8 + k*9, 0, 7); g.stroke(); }
+    g.globalAlpha = 1;
+  }
+  if (path && path.length > 1){
+    const H = r.height, Wd = r.width;
+    const pts = path.map(p => [clamp(p[0]*H, 6, Wd-6), clamp(p[1]*H, 6, H-6)]);
+    const grad = g.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length-1][0], pts[pts.length-1][1]);
+    grad.addColorStop(0, mark + '22'); grad.addColorStop(1, mark);
+    g.strokeStyle = grad; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+    const e = pts[pts.length-1];
+    g.fillStyle = mark; g.globalAlpha = .12; g.beginPath(); g.arc(e[0], e[1], 20, 0, 7); g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.arc(e[0], e[1], 10, 0, 7); g.fill();
+    g.strokeStyle = css.getPropertyValue('--surface').trim(); g.lineWidth = 3; g.stroke();
+  }
+}
+function bindStageMouse(stage, send){
+  const pos = e => { const r = stage.getBoundingClientRect(); return [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height, r.width/r.height]; };
+  stage.onmousedown = e => {
+    e.preventDefault();
+    const btn = e.button === 2 ? 3 : 1; const [x,y,a] = pos(e);
+    const ev = [['down',x,y,btn,performance.now()]], pts = [[x*a,y]]; DRAG = true;
+    const move = e2 => { const [x2,y2,a2] = pos(e2); ev.push(['move',x2,y2,btn,performance.now()]); pts.push([x2*a2,y2]); drawStage(stage.querySelector('canvas'), pts, []); };
+    const up = async e2 => {
+      window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up);
+      const [x2,y2,a2] = pos(e2); ev.push(['up',x2,y2,btn,performance.now()]);
+      const now = performance.now(), batch = ev.map(([k,x3,y3,b,t]) => [k, clamp(x3,0,1), clamp(y3,0,1), b, (now-t)/1000]);
+      DRAG = false;
+      await send(batch, a2);
+    };
+    window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+  };
+}
+
+/* ---------- action dialog: wizard step 2 and edit ---------- */
+const GROUPS = [['Browser tabs',['next_tab','prev_tab','new_tab','close_tab','reopen_tab','back','forward','refresh']],
+  ['Windows',['task_view','switch_window','minimize','maximize','snap_left','snap_right','close_window']],
+  ['Desktop',['show_desktop','next_desktop','prev_desktop']],
+  ['Editing',['copy','paste','undo','redo','select_all','save','find']],
+  ['Media',['play_pause','next_track','prev_track','vol_up','vol_down','mute']],
+  ['System',['screenshot','search','file_explorer','settings','task_manager','notifications']]];
+const TABS = [['preset','Common action'],['open','Open an app'],['dial','Window switcher'],['url','Open a website'],['keys','Keyboard shortcut'],['text','Type text'],['lock','Lock PC']];
+let A = null;
+function presetLabel(id){ const p = D.presets.find(x => x.id === id); return p ? p.label : id; }
+const cap = k => ({ctrl:'Ctrl',shift:'Shift',alt:'Alt',win:'Win',esc:'Esc'}[k] || (k.length === 1 ? k.toUpperCase() : k[0].toUpperCase()+k.slice(1)));
+function suggestName(a){
+  if (a.type === 'open' && a.label) return 'Open ' + a.label.replace(/^Google /,'');
+  if (a.type === 'preset') return presetLabel(a.preset);
+  if (a.type === 'dial') return 'Switch windows';
+  if (a.type === 'url' && a.url) return 'Open ' + a.url.replace(/^https?:\/\//,'').split('/')[0];
+  if (a.type === 'lock') return 'Lock my PC';
+  if (a.type === 'text' && a.text) return 'Type "' + a.text.slice(0,24) + (a.text.length > 24 ? '…' : '') + '"';
+  if (a.type === 'keys' && a.keys && a.keys.length) return 'Press ' + a.keys.map(cap).join(' + ');
+  return '';
+}
+function renderActionDialog(o){
+  A = {...o, action: JSON.parse(JSON.stringify(o.action || {type:'open'})), apps:null, aq:'', wins:null, other:false, nameTouched: o.mode === 'edit', capturing:false};
+  if (A.mode === 'new' && !A.name) A.name = suggestName(A.action);
+  const isEdit = A.mode === 'edit', g = A.g, fixedBuiltin = isEdit && g.kind === 'builtin' && !g.app;
+  openModal(`<div class="dlg-head">
+      <div class="dlg-top"><span>${isEdit ? (fixedBuiltin ? 'Ready-made move' : 'Change gesture') : 'New gesture · Step 2 of 2'}</span><button class="icon-btn" style="background:transparent" aria-label="Close" onclick="closeModal()">${CLOSE}</button></div>
+      ${isEdit ? '' : '<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" style="grid-template-columns:1fr 1fr"><i class="on"></i><i class="on"></i></div>'}
+      <h2 class="dlg-title">${isEdit ? esc(g.name) : 'Name it and choose what it does'}</h2>
+      <div style="display:flex;align-items:center;gap:14px;padding:6px 14px 6px 6px;border-radius:14px;background:var(--bg);border:1px solid var(--line)">
+        ${isEdit ? stepsHtml(g.steps, 62, g.how) : (A.steps && A.steps.length ? stepsHtml(A.steps, 62, A.how) : '<div style="width:8px"></div>')}
+        <div style="flex:1;min-width:0;padding:6px 0"><div class="xs muted">Your gesture</div><div style="font-size:15px;font-weight:600">${esc(isEdit ? g.how : A.how)}</div></div>
+        ${fixedBuiltin ? '' : `<button class="btn sm" onclick="${isEdit ? `rerecord('${g.id}')` : 'backToStep1()'}">Re-record</button>`}
+      </div>
+      ${A.note ? `<div class="banner ok" style="padding:8px 12px">${ICON_OK}<span>${esc(A.note)}</span></div>` : ''}
+    </div>
+    <div style="padding:18px 24px 0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px">
+      <section aria-labelledby="act-h" style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <h3 id="act-h" style="margin:0;font-size:14px;font-weight:600">What should it do?</h3>
+        <div class="seg" role="tablist" aria-label="Kind of action" id="atabs"></div>
+        <div class="tabpanel" role="tabpanel" id="apanel"></div>
+      </section>
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+        ${fixedBuiltin ? '' : `<div style="display:flex;flex-direction:column;gap:6px"><label for="gname" style="font-weight:600">Name</label><input class="field" id="gname" value="${esc(A.name)}" oninput="A.name=this.value;A.nameTouched=true"><span class="xs muted">${isEdit ? 'Shown on the gesture card.' : 'We suggested this from what it does. Change it if you like.'}</span></div>`}
+        <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+          <legend style="padding:0;margin-bottom:6px;font-weight:600">Where should it work?</legend>
+          <div id="scopes" style="display:flex;flex-direction:column;gap:6px"></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" onclick="testAction()"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg><span id="tlabel">Test</span></button>
+      <span role="status" class="sm" id="tmsg" style="color:var(--muted)"></span><span style="flex:1"></span>
+      ${isEdit && !fixedBuiltin ? `<button class="btn ghost" style="color:var(--bad-ink)" onclick="delG('${g.id}')">Delete</button>` : ''}
+      ${isEdit && !g.app ? `<button class="btn ghost" onclick="const id='${g.id}';closeModal();copyForApp(id)">Different job in one app…</button>` : ''}
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn primary" onclick="saveAction()">${isEdit ? 'Save' : 'Save gesture'}</button>
+    </div>`, true);
+  renderTabs(); renderPanel(); renderScopes();
+}
+function renderTabs(){ $('#atabs').innerHTML = TABS.map(([id,l]) => `<button role="tab" aria-selected="${A.action.type===id}" onclick="setTab('${id}')">${l}</button>`).join(''); }
+function setTab(id){
+  const old = A.action;
+  A.action = id === 'preset' ? {type:id, preset: old.preset || 'next_tab'} : id === 'keys' ? {type:id, keys: old.keys || []} :
+    {type:id, url: old.url, text: old.text, target: old.target, label: old.label};
+  renderTabs(); renderPanel(); autoName();
+}
+function autoName(){ if (!A.nameTouched && $('#gname')){ A.name = suggestName(A.action); $('#gname').value = A.name; } }
+async function renderPanel(){
+  const a = A.action, p = $('#apanel');
+  if (a.type === 'open'){
+    p.innerHTML = `<div style="padding:12px 12px 8px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)">
+        <label class="search" style="flex:1;height:36px;border-radius:9px"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="sr">Search apps</span><input type="search" id="aq" placeholder="Search apps" value="${esc(A.aq)}" oninput="A.aq=this.value;renderApps()"></label>
+        <button class="btn sm" style="height:36px" onclick="browseApp()">Browse…</button></div>
+      <div class="xs muted" style="padding:8px 14px 4px" id="acount">Finding your apps…</div>
+      <div role="listbox" aria-label="Installed apps" id="alist" style="flex:1;overflow-y:auto;padding:0 6px 8px"><div style="display:flex;flex-direction:column;gap:6px;padding:4px 8px"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>`;
+    if (!A.apps) A.apps = await api.start_menu_apps();
+    if (!A || A.action.type !== 'open') return;
+    renderApps(); const q = $('#aq'); if (q) q.focus();
+  } else if (a.type === 'preset'){
+    p.innerHTML = `<div style="flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:14px">${GROUPS.map(([t, ids]) =>
+      `<div style="display:flex;flex-direction:column;gap:6px"><h4 style="margin:0;font-size:12px;font-weight:600;color:var(--muted)">${t}</h4><div style="display:flex;flex-wrap:wrap;gap:6px">${
+        ids.filter(id => D.presets.some(x => x.id === id)).map(id => `<button class="pchip ${a.preset===id?'on':''}" aria-pressed="${a.preset===id}" onclick="A.action.preset='${id}';renderPanel();autoName()">${esc(presetLabel(id))}</button>`).join('')}</div></div>`).join('')}</div>`;
+  } else if (a.type === 'dial'){
+    p.innerHTML = `<div style="flex:1;display:flex;align-items:center;gap:24px;padding:24px"><svg width="120" height="120" viewBox="0 0 80 80" aria-hidden="true" style="flex:none"><circle cx="40" cy="40" r="30" class="pf" stroke-width="1.5"/><rect x="28" y="14" width="24" height="15" rx="3" fill="var(--surface)" stroke="var(--pad-stroke)"/><rect x="51" y="44" width="20" height="13" rx="3" fill="var(--surface)" stroke="var(--pad-stroke)"/><rect x="9" y="44" width="20" height="13" rx="3" fill="var(--surface)" stroke="var(--pad-stroke)"/><g class="spin"><path d="M40 14a26 26 0 0 1 22.5 13" fill="none" class="pm" stroke-width="3" stroke-linecap="round"/><circle cx="62.5" cy="27" r="3.5" class="pmf"/></g></svg>
+      <div style="display:flex;flex-direction:column;gap:8px"><h4 style="margin:0;font-size:15px;font-weight:600">Switch between open windows</h4><p style="line-height:1.55;color:var(--text2)">Draw a circle and keep circling to move through your windows. Lift your finger to open the one that is picked. Works with circle gestures.</p></div></div>`;
+  } else if (a.type === 'url'){
+    p.innerHTML = `<div style="padding:18px;display:flex;flex-direction:column;gap:8px"><label for="url" class="sm" style="font-weight:600">Website address</label><input class="field" id="url" value="${esc(a.url||'')}" placeholder="example.com" oninput="A.action.url=this.value;urlCheck();autoName()"><span class="xs" id="urlmsg"></span></div>`;
+    urlCheck();
+  } else if (a.type === 'keys'){
+    const ks = a.keys || [];
+    p.innerHTML = `<div style="padding:18px;display:flex;flex-direction:column;gap:10px"><span class="sm" style="font-weight:600">Keyboard shortcut</span>
+      <button id="keycap" style="height:88px;border-radius:12px;border:2px dashed var(--accent-soft-bd);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer" onclick="startCapture()" onkeydown="capKeys(event)" onblur="A&&(A.capturing=false)">
+        ${ks.length ? ks.map(cap).map(k => `<kbd>${esc(k)}</kbd>`).join('<span class="muted">+</span>') : '<span class="muted">Click here, then press the keys</span>'}</button>
+      <span class="xs muted">Click the box, then press the keys. Click again to change them.</span></div>`;
+  } else if (a.type === 'text'){
+    p.innerHTML = `<div style="padding:18px;display:flex;flex-direction:column;gap:8px"><label for="tt" class="sm" style="font-weight:600">Text to type</label><textarea class="field" id="tt" rows="6" placeholder="Thanks, talk soon." oninput="A.action.text=this.value;autoName()">${esc(a.text||'')}</textarea><span class="xs muted">Glyph types this wherever your cursor is.</span></div>`;
+  } else {
+    p.innerHTML = `<div style="flex:1;display:flex;align-items:center;gap:16px;padding:24px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg><p style="line-height:1.55;color:var(--text2)">Locks your PC right away, like pressing Windows + L. You'll need your PIN or password to get back in.</p></div>`;
+  }
+}
+function renderApps(){
+  const l = $('#alist'); if (!l || !A || !A.apps) return;
+  const q = A.aq.toLowerCase(), list = A.apps.filter(x => x.label.toLowerCase().includes(q));
+  $('#acount').textContent = (q ? `${list.length} found` : `${A.apps.length} apps installed`) + (A.action.label ? ` · chosen: ${A.action.label}` : '');
+  l.innerHTML = list.map((x, i) => { const on = x.target === A.action.target; return `<button class="row ${on?'on':''}" role="option" aria-selected="${on}" data-i="${A.apps.indexOf(x)}">${tile(x.label, 24)}<span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.label)}</span>${on ? '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3l2.8 2.8 6-6.2" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`; }).join('') || '<p class="sm muted" style="padding:12px">No app with that name. Try Browse… for any program.</p>';
+  l.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = A.apps[+b.dataset.i]; A.action.target = x.target; A.action.label = x.label; renderApps(); autoName(); });
+}
+async function browseApp(){
+  const r = await api.browse_program(); if (!r || !A) return;
+  if (!A.apps.find(x => x.target === r.target)) A.apps.unshift(r);
+  A.action.target = r.target; A.action.label = r.label; A.aq = ''; const q = $('#aq'); if (q) q.value = '';
+  renderApps(); autoName();
+}
+const URL_RE = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/;
+function urlCheck(){
+  const u = (A.action.url||'').trim(), ok = URL_RE.test(u), m = $('#urlmsg'), f = $('#url'); if (!m) return;
+  f.style.borderColor = !u ? '' : ok ? 'var(--ok)' : 'var(--bad)';
+  m.style.color = !u ? 'var(--muted)' : ok ? 'var(--ok-ink)' : 'var(--bad-ink)';
+  m.textContent = !u ? 'Type a web address, like example.com' : ok ? 'Looks good. It opens in your default browser.' : "That doesn't look like a web address yet.";
+}
+const KEYMAP = {Control:'ctrl',Shift:'shift',Alt:'alt',Meta:'win',OS:'win',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Escape:'esc',' ':'space',PageUp:'pageup',PageDown:'pagedown',Delete:'delete',Backspace:'backspace',Enter:'enter',Tab:'tab',Home:'home',End:'end',Insert:'insert',PrintScreen:'printscreen'};
+function startCapture(){ A.capturing = true; const b = $('#keycap'); b.focus(); b.innerHTML = '<span class="muted">Press the keys now…</span>'; }
+function capKeys(e){
+  if (!A || !A.capturing) return;
+  e.preventDefault(); e.stopPropagation();
+  const ks = []; if (e.ctrlKey) ks.push('ctrl'); if (e.shiftKey) ks.push('shift'); if (e.altKey) ks.push('alt'); if (e.metaKey) ks.push('win');
+  const k = KEYMAP[e.key] || (e.code && e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : e.code && e.code.startsWith('Digit') ? e.code.slice(5) : /^F\d+$/.test(e.key) ? e.key.toLowerCase() : e.key.toLowerCase());
+  if (!['ctrl','shift','alt','win'].includes(k)){ ks.push(k); A.capturing = false; }
+  A.action.keys = ks;
+  $('#keycap').innerHTML = ks.map(cap).map(x => `<kbd>${esc(x)}</kbd>`).join('<span class="muted">+</span>');
+  autoName();
+}
+async function renderScopes(){
+  if (!A.wins) A.wins = (await api.window_apps()).filter(w => !/^(python|pythonw|glyph)\.exe$/i.test(w.exe)).slice(0, 6);
+  if (!A) return;
+  const opts = [{exe:'', label:'All apps', sub:'Works everywhere'}].concat(A.wins.map(w => ({exe:w.exe, label:'Only in ' + prettyApp(w.exe), sub:w.title})));
+  if (A.app && !opts.some(o => o.exe === A.app)) opts.push({exe:A.app, label:'Only in ' + prettyApp(A.app), sub:A.app});
+  $('#scopes').innerHTML = opts.map((o, i) => { const on = (A.app||'') === o.exe; return `<label class="scopeopt ${on?'on':''}"><input type="radio" name="scope" ${on?'checked':''} data-exe="${esc(o.exe)}" style="margin:0;width:16px;height:16px;accent-color:var(--accent)">${o.exe ? tile(o.exe, 22) : ALLTILE(22)}<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span class="sm" style="font-weight:500">${esc(o.label)}</span><span class="xs muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(o.sub)}</span></span></label>`; }).join('')
+    + (A.other ? `<div style="display:flex;gap:6px"><input class="field" id="otherapp" placeholder="app name, like spotify.exe" style="height:36px"><button class="btn sm" onclick="setOther()">Use</button></div>`
+               : `<button class="btn link" style="align-self:flex-start" onclick="A.other=true;renderScopes().then(()=>$('#otherapp').focus())">+ Other app…</button>`);
+  $('#scopes').querySelectorAll('input[name=scope]').forEach(r => r.onchange = () => { A.app = r.dataset.exe; renderScopes(); });
+}
+function setOther(){ let v = ($('#otherapp').value||'').trim().toLowerCase(); if (!v) return; if (!v.endsWith('.exe')) v += '.exe'; A.app = v; A.other = false; renderScopes(); }
+function actionValid(a){
+  return ['preset','lock','dial'].includes(a.type) || (a.type === 'open' && a.target) || (a.type === 'url' && URL_RE.test((a.url||'').trim())) || (a.type === 'text' && a.text) || (a.type === 'keys' && a.keys && a.keys.length);
+}
+function needMsg(a){ return {open:'Pick an app first.', url:'Type a web address first.', text:'Type the text first.', keys:'Press the keys first.'}[a.type] || 'Finish choosing what it should do.'; }
+function say(msg, color){ const m = $('#tmsg'); if (m){ m.textContent = msg; m.style.color = color || 'var(--muted)'; } }
+async function testAction(){
+  if (!actionValid(A.action)) return say(needMsg(A.action), 'var(--bad-ink)');
+  if (A.action.type === 'dial') return say('Try this one with a circle gesture.');
+  $('#tlabel').textContent = 'Testing in 1…'; say('Get ready…');
+  const label = await api.test_action(A.action);
+  setTimeout(() => { if (!$('#tlabel')) return; $('#tlabel').textContent = 'Test again'; say('✓ ' + label, 'var(--ok-ink)'); }, 1300);
+}
+async function saveAction(){
+  if (!actionValid(A.action)) return say(needMsg(A.action), 'var(--bad-ink)');
+  const name = (A.name || '').trim() || suggestName(A.action) || 'My gesture';
+  if (A.mode === 'new'){
+    const id = await api.record_save(name, A.action, A.app || '');
+    if (!id) return say('Those tries did not match each other. Re-record and try again.', 'var(--bad-ink)');
+    W = null;
+  } else {
+    const f = {action:A.action, app:A.app || ''}; if ($('#gname')) f.name = name;
+    await api.update_gesture(A.g.id, f);
+  }
+  closeModal(); refresh();
+}
+function openEdit(id, note){
+  const g = D.gestures.find(x => x.id === id); if (!g) return;
+  if (page === 'try'){ stopPoll(); api.set_practice(false); }
+  renderActionDialog({mode:'edit', g, action:g.action, app:g.app || '', name:g.name, note});
+}
+async function backToStep1(){ A = null; await api.record_resume(); renderStep1(); }
+function rerecord(id){ A = null; $('#scrim').classList.remove('on'); openWizard(id); }
+
+/* ---------- Try it ---------- */
+let lastHistLen = -1;
+function startTry(){
+  api.set_practice(true);
+  renderCheat(); lastHistLen = -1;
+  bindStageMouse($('#tstage'), (batch, a) => api.practice_mouse(batch, a));
+  startPoll(async () => {
+    const r = await api.live();
+    if (page !== 'try') return;
+    const reading = r.state === 'armed' || r.state === 'drawing';
+    const pill = $('#tpill');
+    pill.innerHTML = `<span class="${reading?'pulse':''}" style="width:7px;height:7px;border-radius:50%;background:${reading?'var(--accent)':'#8A909C'}"></span>${reading ? 'Reading…' : 'Waiting'}`;
+    pill.style.background = reading ? 'var(--accent-soft)' : 'var(--chip)'; pill.style.color = reading ? 'var(--accent-ink)' : 'var(--text2)'; pill.style.borderColor = 'transparent';
+    if (!DRAG) drawStage($('#tcanvas'), r.path, r.steps);
+    $('#tidle').innerHTML = !reading && !(r.path && r.path.length) && !r.last ? esc(mainHint()) + '<br>You can also click and drag here with the mouse.' : '';
+    $('#tchips').innerHTML = (r.chips||[]).map((c,i) => (i ? CHEV : '') + `<span class="livechip">${esc(c)}</span>`).join('');
+    const circ = (bg, ch) => `<span style="flex:none;width:22px;height:22px;border-radius:50%;background:${bg};color:var(--surface);font-weight:700;line-height:22px;text-align:center">${ch}</span>`;
+    const res = $('#tresult');
+    if (reading) res.innerHTML = `<div class="banner info">${circ('var(--track-off)','…')}<span><strong>Reading your gesture…</strong> Pause a moment when you're done.</span></div>`;
+    else if (r.last) res.innerHTML = r.last.ok
+      ? `<div class="banner ok">${circ('var(--ok)','✓')}<span><strong>${esc(r.last.gesture)}:</strong> ${esc(r.last.text)}</span></div>`
+      : `<div class="banner bad">${circ('var(--bad)','✕')}<span><strong>${esc(r.last.text)}.</strong> Try again, or make it a new gesture.</span></div>`;
+    else res.innerHTML = '';
+    if (r.history_len !== lastHistLen){ lastHistLen = r.history_len; renderHist(await api.history()); }
+  });
+}
+function renderCheat(){
+  const list = D.gestures.filter(g => g.enabled).slice(0, 10);
+  $('#tcheat').innerHTML = list.map(g => `<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)">${stepsHtml(g.steps, 40, g.how)}<div style="flex:1;min-width:0;display:flex;flex-direction:column"><span class="sm" style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.does)}</span><span class="xs muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.how)}</span></div></div>`).join('') || '<p class="sm muted">No gestures switched on.</p>';
+}
+function renderHist(h){
+  $('#thist').innerHTML = h.length ? h.slice(0, 12).map(x => `<div style="display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;height:40px;padding:0 14px;border-bottom:1px solid var(--line);font-size:13px"><span class="muted" style="font-variant-numeric:tabular-nums">${esc(x.t)}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.gesture || '—')}</span><span style="display:flex;align-items:center;gap:8px;color:${x.ok?'var(--ok)':'var(--bad)'}"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>${esc(x.ok ? x.text : 'No match')}</span></div>`).join('')
+    : '<p class="sm muted" style="padding:14px">Nothing yet. Your gestures show up here.</p>';
+}
+
+/* ---------- Settings ---------- */
+function methodSvg(m){
+  const d = (m.dots||[]).map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" class="pmf"/>`).join('');
+  const h = m.hold ? `<circle cx="${m.hold[0]}" cy="${m.hold[1]}" r="${m.hold[2]}" fill="none" class="pm" stroke-width="3" opacity=".6" stroke-dasharray="4 5"/>` : '';
+  const kb = !(m.dots||[]).length ? '<g font-family="Segoe UI" font-weight="700" font-size="20" text-anchor="middle" fill="var(--text)"><rect x="16" y="33" width="52" height="34" rx="7" fill="var(--surface)" stroke="var(--pad-stroke)" stroke-width="2.5"/><text x="42" y="57">Ctrl</text><rect x="74" y="33" width="36" height="34" rx="7" fill="var(--surface)" stroke="var(--pad-stroke)" stroke-width="2.5"/><text x="92" y="57">Alt</text><rect x="116" y="33" width="26" height="34" rx="7" fill="var(--accent-soft)" stroke="var(--mark)" stroke-width="2.5"/><text x="129" y="57" fill="var(--mark)">G</text></g>' : '';
+  return `<svg width="76" height="49" viewBox="0 0 155 100" aria-hidden="true"><rect x="2.5" y="2.5" width="150" height="95" rx="16" class="pf" stroke-width="3.5"/>${d}${h}${kb}</svg>`;
+}
+function renderSettings(){
+  const on = trigs();
+  $('#methods').innerHTML = Object.entries(TRIG).map(([id, m]) => {
+    const sel = on.includes(id), err = id === 'hotkey' && sel && D.hotkey_ok === false;
+    return `<button class="method ${err?'err':''}" role="checkbox" aria-checked="${sel}" onclick="toggleTrig('${id}')"><span class="box"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      ${methodSvg(m)}<span style="display:flex;flex-direction:column;gap:3px"><span style="display:flex;align-items:center;gap:6px;font-weight:600">${m.t}${m.rec ? '<span class="rec">Recommended</span>' : ''}</span><span class="xs muted" style="line-height:1.45">${m.s}</span></span>
+      ${err ? '<span role="alert" class="xs" style="font-weight:500;color:var(--bad-ink)">Another app already uses Ctrl+Alt+G</span>' : ''}</button>`;
+  }).join('');
+  const steps = [];
+  if (on.includes('three_tap')) steps.push('Under <strong>Three-finger gestures</strong>, set <strong>Taps</strong> to <strong>Nothing</strong>.');
+  if (on.includes('four_tap')) steps.push('Under <strong>Four-finger gestures</strong>, set <strong>Taps</strong> to <strong>Nothing</strong>.');
+  if (on.includes('two_tap')) steps.push('Under <strong>Taps</strong>, untick <strong>Tap with two fingers to right-click</strong>.');
+  $('#winsteps').innerHTML = steps.length ? `<div style="display:flex;gap:14px;padding:16px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-soft-bd)">${ICON_INFO}<div style="flex:1;display:flex;flex-direction:column;gap:8px"><strong>${steps.length > 1 ? 'Windows settings to change, once' : 'One Windows setting to change, once'}</strong><ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--text2)"><li>Open touchpad settings.</li>${steps.map(s => `<li>${s}</li>`).join('')}</ol><button class="btn sm" style="align-self:flex-start;color:var(--accent-ink);font-weight:600" onclick="api.touchpad_settings()">Open touchpad settings <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2L3 9"/></svg></button></div></div>` : '';
+  const c = D.cfg;
+  const tg = (id, label, sub, val, fn) => `<div class="srow"><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px"><span class="t" id="${id}">${label}</span><span class="d">${sub}</span></div><button class="switch" role="switch" aria-checked="${!!val}" aria-labelledby="${id}" onclick="${fn}"><span></span></button></div>`;
+  const sl = (id, label, sub, key, min, max, step, minL, maxL, fmt) => `<div class="srow"><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px"><span class="t" id="${id}">${label}</span><span class="d">${sub}</span></div><div class="slider"><span class="xs muted" style="width:52px;text-align:right">${minL}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${c[key]}" aria-labelledby="${id}" data-fmt="${key}" onchange="setOpt('${key}',+this.value)"><span class="xs muted" style="width:44px">${maxL}</span><span class="val">${FMT[key](c[key])}</span></div></div>`;
+  const theme = c.theme || 'system';
+  $('#srows').innerHTML =
+    tg('r-auto', 'Start Glyph with Windows', 'Glyph starts by itself when you sign in, so you never have to open it.', c.autostart, `setOpt('autostart',${!c.autostart})`)
+    + tg('r-mouse', 'Use the mouse too', 'While Glyph is reading: click to tap, hold and drag to swipe or draw. Left = 1 finger, right = 2.', c.mouse !== false, `setOpt('mouse',${c.mouse === false})`)
+    + tg('r-bubble', 'Floating mouse button', 'A small faint circle that stays on your screen. Click it to start a gesture with the mouse. Drag it to put it anywhere.', c.bubble !== false, `setOpt('bubble',${c.bubble === false})`)
+    + sl('r-time', 'Time to start', 'How long Glyph waits for your first move after you start.', 'timeout', .6, 3, .1, 'Quick', 'Slow')
+    + sl('r-gap', 'Pause that ends a gesture', 'How long Glyph waits after your last move.', 'gap', .3, 1.5, .1, 'Short', 'Long')
+    + sl('r-pick', 'How picky matching is', 'Strict avoids mistakes. Relaxed forgives messy moves.', 'threshold', .6, .95, .01, 'Relaxed', 'Strict')
+    + tg('r-dim', 'Dim the screen while reading', 'Makes it clear Glyph is listening.', c.dim !== false, `setOpt('dim',${c.dim === false})`)
+    + tg('r-ov', 'Show the result card', 'A short note after each gesture.', c.overlay !== false, `setOpt('overlay',${c.overlay === false})`)
+    + tg('r-pause', 'Pause all gestures', 'Glyph stays in the tray but ignores gestures.', D.paused, `setPaused(${!D.paused})`)
+    + `<div class="srow"><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px"><span class="t" id="r-theme">Theme</span><span class="d">System follows your Windows setting.</span></div><div class="seg" role="radiogroup" aria-labelledby="r-theme">${[['system','System'],['light','Light'],['dark','Dark']].map(([id,l]) => `<button role="radio" aria-checked="${theme===id}" onclick="setOpt('theme','${id}')">${l}</button>`).join('')}</div></div>`;
+  $('#srows').querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { r.parentNode.querySelector('.val').textContent = FMT[r.dataset.fmt](+r.value); });
+}
+const FMT = {timeout: v => (+v).toFixed(1) + ' s', gap: v => (+v).toFixed(1) + ' s', threshold: v => Math.round((v - .6) / .35 * 100) + '%'};
+async function setOpt(k, v){ await api.set_option(k, v); refresh(); }
+async function setPaused(on){ await api.set_paused(on); refresh(); }
+async function toggleTrig(id){
+  const on = new Set(trigs());
+  if (on.has(id)){ if (on.size === 1) return; on.delete(id); } else on.add(id);
+  setOpt('triggers', [...on]);
+}
+async function resetSettings(){ $('#confirm').hidden = true; await api.reset_settings(); refresh(); }
+async function exportG(){ const n = await api.export_gestures(); if (n !== null) $('#iomsg').textContent = `Saved ${n} gesture${n===1?'':'s'}.`; }
+async function importG(){ const n = await api.import_gestures(); if (n === null) return; $('#iomsg').textContent = n < 0 ? "That file isn't a Glyph gestures file." : `Added ${n} gesture${n===1?'':'s'}.`; refresh(); }
+
+/* ---------- first-run setup ---------- */
+const S = {step:1, method:'three_hold', tried:false, seen:-1, triedText:''};
+const needsWin = m => ['three_tap','four_tap','two_tap'].includes(m);
+function showSetup(){ stopPoll(); S.step = 1; S.method = trigs()[0] || 'three_hold'; S.tried = false; $('#setup').classList.add('on'); renderSetup(); }
+function renderSetup(){
+  const n = S.step;
+  let body = '';
+  if (n === 1){
+    body = `<svg width="232" height="150" viewBox="0 0 155 100" aria-hidden="true"><rect x="2.5" y="2.5" width="150" height="95" rx="16" fill="var(--surface)" stroke="var(--pad-stroke)" stroke-width="2.5"/><circle cx="52" cy="52" r="7" class="pmf" opacity=".45"/><circle cx="77.5" cy="44" r="7" class="pmf" opacity=".7"/><circle cx="103" cy="52" r="7" class="pmf"/></svg>
+      <h1 style="font-size:30px;line-height:38px">Welcome to Glyph</h1>
+      <p style="max-width:520px;font-size:15px;line-height:1.55;color:var(--text2)">Draw a little move on your touchpad and Glyph opens apps, switches windows and more. Setup takes about a minute.</p>
+      ${D.supported ? `<div role="status" class="banner ok" style="font-weight:500">${ICON_OK}Your touchpad works with Glyph</div>`
+        : `<div class="banner bad" role="status" style="font-weight:500">No touchpad found. Your mouse works.</div><button class="btn" style="font-weight:600" onclick="S.method='hotkey';setupGo(2)">Use Glyph with my mouse</button>`}`;
+  } else if (n === 2){
+    body = `<h1 style="font-size:26px;line-height:34px">How would you like to start a gesture?</h1><p class="muted">You can add more later in Settings.</p>
+      <div role="radiogroup" aria-label="Start method" style="width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">${Object.entries(TRIG).map(([id, m]) =>
+        `<button class="radiocard" role="radio" aria-checked="${S.method===id}" onclick="S.method='${id}';renderSetup()"><span style="display:flex;align-items:center;gap:8px;font-weight:600"><span class="rdot"></span>${m.t}</span><span class="xs muted" style="line-height:1.45">${m.rec ? 'Recommended. ' : ''}${m.s}</span></button>`).join('')}</div>`;
+  } else if (n === 3){
+    const where = S.method === 'three_tap' ? ['Open <strong>Three-finger gestures</strong>.', 'Set <strong>Taps</strong> to <strong>Nothing</strong>, then come back here.']
+      : S.method === 'four_tap' ? ['Open <strong>Four-finger gestures</strong>.', 'Set <strong>Taps</strong> to <strong>Nothing</strong>, then come back here.']
+      : ['Open <strong>Taps</strong>.', 'Untick <strong>Tap with two fingers to right-click</strong>, then come back here.'];
+    body = `<h1 style="font-size:26px;line-height:34px">One Windows setting</h1>
+      <ol style="margin:0;padding:0;list-style:none;width:460px;max-width:100%;display:flex;flex-direction:column;gap:8px"><li class="numli"><span class="num">1</span><span>Click <strong>Open touchpad settings</strong> below.</span></li>${where.map((w,i) => `<li class="numli"><span class="num">${i+2}</span><span>${w}</span></li>`).join('')}</ol>
+      <div style="display:flex;gap:10px"><button class="btn" onclick="api.touchpad_settings()">Open touchpad settings</button><button class="btn" style="background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:600" onclick="setupGo(4)">I've done it</button></div>`;
+  } else if (n === 4){
+    body = `<h1 style="font-size:26px;line-height:34px">Give it a try</h1><p style="color:var(--text2)">${esc(TRIG[S.method].hint.replace('do your gesture', 'draw a circle'))}</p>
+      <div style="position:relative;width:464px;max-width:100%;height:300px;border-radius:20px;background:${S.tried?'var(--ok-soft)':'var(--surface)'};border:1px solid ${S.tried?'var(--ok)':'var(--stage-bd)'};transition:background .3s;overflow:hidden">
+        <svg width="464" height="300" viewBox="0 0 464 300" aria-hidden="true" style="position:absolute;inset:0;max-width:100%"><circle cx="232" cy="150" r="70" fill="none" stroke="var(--pad-stroke)" stroke-width="2" stroke-dasharray="3 7"/><g class="orbit"><path d="M232 80a70 70 0 0 1 60.6 35" fill="none" class="pm" stroke-width="7" stroke-linecap="round"/><circle cx="292.6" cy="115" r="10" class="pmf" stroke="var(--surface)" stroke-width="3"/></g></svg>
+        ${S.tried ? `<div class="pop" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--ok-soft)"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--ok)"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong style="font-size:20px;color:var(--ok-ink)">You did it!</strong><span style="color:var(--ok-ink)">${esc(S.triedText)}</span></div>` : `<p id="setupwait" class="sm muted" style="position:absolute;left:0;right:0;bottom:14px;margin:0">Waiting for you…</p>`}
+      </div>
+      ${S.tried ? '' : '<button class="btn link" onclick="setupGo(5)">Skip</button>'}`;
+  } else {
+    body = `<svg class="pop" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><path d="M19 33l9 9 17-19" fill="none" stroke="var(--on-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>You're set</h1>
+      <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;text-align:left">
+        <div class="panel" style="padding:16px"><strong style="display:block;margin-bottom:4px">Glyph lives in the tray</strong><span class="sm muted" style="line-height:1.5">Find it by the clock. Closing this window keeps it running, and it starts with Windows.</span></div>
+        <div class="panel" style="padding:16px"><strong style="display:block;margin-bottom:4px">Changed your mind?</strong><span class="sm muted" style="line-height:1.5">Press Esc while Glyph is reading to cancel.</span></div>
+        <div class="panel" style="padding:16px"><strong style="display:block;margin-bottom:4px">Make it yours</strong><span class="sm muted" style="line-height:1.5">Record your own gesture for the things you do most.</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn primary" style="height:42px;padding:0 20px" onclick="finishSetup(true)">Make my first gesture</button><button class="btn" style="height:42px;padding:0 20px" onclick="finishSetup(false)">Finish</button></div>`;
+  }
+  const showNext = n < 5 && !(n === 1 && !D.supported) && !(n === 4 && !S.tried);
+  $('#setup').innerHTML = `<header style="padding:22px 40px 0;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563EB"/><circle cx="10" cy="10.5" r="2.6" fill="#fff"/><path d="M8.5 21.5C11 15 15 14 17 17.5C19 21 22 21.5 24 13" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span style="font-size:15px;font-weight:600">Set up Glyph</span></div><span class="sm muted">Step ${n} of 5</span></div>
+      <div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n}" aria-label="Setup progress" style="grid-template-columns:repeat(5,1fr)">${[1,2,3,4,5].map(i => `<i class="${i<=n?'on':''}"></i>`).join('')}</div></header>
+    <main><div class="inner">${body}</div></main>
+    <footer style="padding:16px 40px 22px;display:flex;justify-content:space-between;align-items:center">
+      <button class="btn" ${n === 1 ? 'disabled' : ''} onclick="setupGo(${n-1})">Back</button>
+      ${showNext ? `<button class="btn primary" style="padding:0 22px" onclick="setupGo(${n+1})">Continue</button>` : '<span></span>'}</footer>`;
+}
+async function setupGo(k){
+  k = clamp(k, 1, 5);
+  const from = S.step;
+  if (from === 2 && k === 3){ await api.set_option('triggers', [S.method]); D.cfg.triggers = [S.method]; if (!needsWin(S.method)) k = 4; }
+  if (from === 4 && k === 3 && !needsWin(S.method)) k = 2;
+  stopPoll(); await api.set_practice(false);
+  S.step = k; S.tried = false; renderSetup();
+  if (k === 4){
+    await api.set_practice(true);
+    const r0 = await api.live(); S.seen = r0.history_len;
+    startPoll(async () => {
+      const r = await api.live();
+      const w = $('#setupwait'); if (w) w.textContent = (r.state === 'armed' || r.state === 'drawing') ? 'Reading… now draw a circle' : 'Waiting for you…';
+      if (r.history_len !== S.seen && r.last){
+        S.seen = r.history_len;
+        if (r.last.ok){ S.tried = true; S.triedText = r.last.gesture + ': ' + r.last.text; stopPoll(); api.set_practice(false); renderSetup(); }
+        else if (w) w.textContent = r.last.text + '. Try once more.';
+      }
+    });
+  }
+}
+async function finishSetup(make){
+  stopPoll(); await api.set_practice(false);
+  await api.set_option('onboarded', true);
+  $('#setup').classList.remove('on');
+  await refresh();
+  if (make) openWizard();
+}
+
+/* ---------- navigation and polling ---------- */
+function startPoll(fn){ stopPoll(); let busy = false; poll = setInterval(async () => { if (busy) return; busy = true; try { await fn(); } catch (e) {} finally { busy = false; } }, 80); }
+function stopPoll(){ if (poll) clearInterval(poll); poll = null; }
+function go(p){
+  if (page === 'try' && p !== 'try'){ stopPoll(); api.set_practice(false); }
+  page = p;
+  document.querySelectorAll('.nv').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  $('#main').scrollTop = 0;
+  refresh().then(() => { if (p === 'try') startTry(); });
+}
+document.querySelectorAll('.nv').forEach(b => b.onclick = () => go(b.dataset.p));
+window.addEventListener('pywebviewready', async () => {
+  api = window.pywebview.api;
+  await refresh();
+  if (!D.cfg.onboarded) showSetup();
+});
+</script>
+</body>
+</html>

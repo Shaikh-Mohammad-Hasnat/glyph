@@ -1,0 +1,10 @@
+.venv/
+dist/
+build/work/
+build/*.spec
+build/glyph.ico
+samples/
+__pycache__/
+.pytest_cache/
+*.zip
+config.json
